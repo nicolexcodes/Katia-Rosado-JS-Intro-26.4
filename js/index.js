@@ -62,3 +62,34 @@ messageForm.addEventListener("submit", function(event) {
 
   messageForm.reset();
 });
+
+fetch("https://api.github.com/users/nicolexcodes/repos")
+  .then(function(response) {
+    if (!response.ok) {
+      throw new Error("Unable to fetch repositories");
+    }
+    return response.json();
+  })
+  .then(function(data) {
+    const repositories = data;
+    console.log(repositories);
+
+    const projectSection = document.getElementById("Projects");
+    const projectList = projectSection.querySelector("ul");
+
+    for (let i = 0; i < repositories.length; i++) {
+      const project = document.createElement("li");
+      project.innerText = repositories[i].name;
+      projectList.appendChild(project);
+    }
+  })
+  .catch(function(error) {
+    console.error(error);
+
+    const projectSection = document.getElementById("Projects");
+    const projectList = projectSection.querySelector("ul");
+    const errorMessage = document.createElement("li");
+
+    errorMessage.innerText = "Unable to load projects. Please try again later.";
+    projectList.appendChild(errorMessage);
+  });
