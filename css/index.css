@@ -169,3 +169,19 @@ footer {
     min-height: 44px;
   }
 }
+
+#Projects ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  padding: 0;
+  list-style: none;
+}
+
+#Projects li {
+  background-color: #dcc5f2;
+  padding: 15px;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
