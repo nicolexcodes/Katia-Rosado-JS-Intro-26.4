@@ -1,9 +1,11 @@
+/* General page styling */
 body {
   background-color: #f1e8fa;
   color: #333333;
   font-family: "Times New Roman", Times, serif;
 }
 
+/* Page and section headings */
 h1 {
   color: #70419b;
   font-size: 40px;
@@ -17,6 +19,7 @@ h2 {
   font-weight: bold;
 }
 
+/* Shared section styling */
 section {
   background-color: #ffffff;
   padding: 20px;
@@ -24,6 +27,7 @@ section {
   border-radius: 10px;
 }
 
+/* Experience section using flexbox */
 #Experience ul {
   display: flex;
   flex-wrap: wrap;
@@ -39,6 +43,7 @@ section {
   flex: 1 1 180px;
 }
 
+/* Contact and social media links */
 #Connect ul {
   display: flex;
   gap: 20px;
@@ -60,6 +65,7 @@ section {
   background-color: #563080;
 }
 
+/* Navigation bar and navigation links */
 nav {
   display: flex;
   justify-content: center;
@@ -76,11 +82,12 @@ nav a {
   font-weight: bold;
 }
 
+/* About section */
 #About {
   text-align: center;
 }
 
-
+/* Skills section using flexbox */
 #Skills ul {
   display: flex;
   flex-wrap: wrap;
@@ -95,13 +102,14 @@ nav a {
   border-radius: 8px;
 }
 
+/* Footer and copyright styling */
 footer {
   text-align: center;
   padding: 20px;
   color: #70419b;
 }
 
-
+/* Message form layout and input fields */
 #LeaveMessage form {
   display: flex;
   flex-direction: column;
@@ -127,6 +135,7 @@ footer {
   resize: vertical;
 }
 
+/* Submit and remove button styling */
 #LeaveMessage button,
 #messages button {
   background-color: #70419b;
@@ -139,10 +148,19 @@ footer {
   cursor: pointer;
 }
 
+/* Display submitted messages using flexbox */
+#messages ul {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0;
+  list-style: none;
+}
+
+/* Individual message cards and author links */
 #messages li {
   background-color: #dcc5f2;
   padding: 15px;
-  margin-bottom: 10px;
   border-radius: 8px;
   overflow-wrap: anywhere;
 }
@@ -156,6 +174,7 @@ footer {
   margin: 10px;
 }
 
+/* Responsive layout for smaller screens */
 @media (max-width: 600px) {
   nav {
     flex-wrap: wrap;
@@ -170,6 +189,7 @@ footer {
   }
 }
 
+/* GitHub projects section using flexbox */
 #Projects ul {
   display: flex;
   flex-wrap: wrap;
