@@ -1,4 +1,5 @@
 
+// Create the footer and display the current year
 const body = document.querySelector("body");
 const newFooter = document.createElement("footer");
 body.appendChild(newFooter);
@@ -12,7 +13,20 @@ const copyright = document.createElement("p");
 copyright.innerHTML = `© Katia Rosado ${thisYear}`;
 footer.appendChild(copyright);
 
-const skills = ["JavaScript", "HTML", "CSS", "Git", "GitHub", "Visual Studio Code"];
+// Display skills using a JavaScript array
+const skills = [
+  "HTML",
+  "CSS",
+  "JavaScript",
+  "Flexbox",
+  "DOM Manipulation",
+  "API Integration",
+  "Git",
+  "GitHub",
+  "Visual Studio Code",
+  "Debugging",
+  "Problem-Solving"
+];
 
 const skillsSection = document.getElementById("Skills");
 const skillsList = skillsSection.querySelector("ul");
@@ -23,7 +37,7 @@ for (let i = 0; i < skills.length; i++) {
   skillsList.appendChild(skill);
 }
 
-
+// Handle message form submissions
 const messageForm = document.querySelector('form[name="leave_message"]');
 
 messageForm.addEventListener("submit", function(event) {
@@ -33,14 +47,13 @@ messageForm.addEventListener("submit", function(event) {
   const usersEmail = event.target.usersEmail.value;
   const usersMessage = event.target.usersMessage.value;
 
-  console.log(usersName, usersEmail, usersMessage);
-
   const messageSection = document.getElementById("messages");
   const messageList = messageSection.querySelector("ul");
 
   const newMessage = document.createElement("li");
   newMessage.innerHTML = '<a></a><span></span>';
 
+  // Create a clickable email link for the message author
   const nameLink = newMessage.querySelector("a");
   nameLink.href = `mailto:${usersEmail}`;
   nameLink.textContent = usersName;
@@ -48,8 +61,9 @@ messageForm.addEventListener("submit", function(event) {
   const messageText = newMessage.querySelector("span");
   messageText.textContent = `: ${usersMessage}`;
 
+  // Create a button to remove the message
   const removeButton = document.createElement("button");
-  removeButton.innerText = "remove";
+  removeButton.innerText = "Remove";
   removeButton.type = "button";
 
   removeButton.addEventListener("click", function() {
@@ -63,6 +77,7 @@ messageForm.addEventListener("submit", function(event) {
   messageForm.reset();
 });
 
+// Fetch and display repositories from the GitHub API
 fetch("https://api.github.com/users/nicolexcodes/repos")
   .then(function(response) {
     if (!response.ok) {
@@ -72,7 +87,6 @@ fetch("https://api.github.com/users/nicolexcodes/repos")
   })
   .then(function(data) {
     const repositories = data;
-    console.log(repositories);
 
     const projectSection = document.getElementById("Projects");
     const projectList = projectSection.querySelector("ul");
